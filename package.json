@@ -14,7 +14,7 @@
     "lint": "eslint . --ext .ts,.tsx --max-warnings=0",
     "lint:fix": "eslint . --ext .ts,.tsx --fix",
     "lint:md": "markdownlint-cli2",
-    "lint:md:fix": "markdownlint-cli2-fix",
+    "lint:md:fix": "markdownlint-cli2 --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc --noEmit",
@@ -57,6 +57,7 @@
     "supabase:push:local:seed": "npx supabase@latest db push --local --include-seed --yes"
   },
   "dependencies": {
+    "22": "^0.0.0",
     "@supabase/supabase-js": "^2.94.0",
     "husky": "^9.1.7",
     "jiti": "^2.6.1",
