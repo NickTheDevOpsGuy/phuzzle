@@ -15,7 +15,7 @@ concurrency:
 jobs:
   quality:
     name: 🧩 Quality + Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
@@ -78,7 +78,7 @@ jobs:
 
   e2e-smoke:
     name: 🎭 E2E smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: quality
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -128,7 +128,7 @@ jobs:
 
   e2e-layouts:
     name: 📐 Responsive layouts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: quality
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
@@ -177,7 +177,7 @@ jobs:
 
   lighthouse:
     name: 🔦 Lighthouse
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: quality
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
