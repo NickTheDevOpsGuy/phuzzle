@@ -1,19 +1,26 @@
+#!/bin/sh
 # --- The "Anti-Bloat" Verification ---
+# POSIX sh only: husky runs this with `sh -e` (dash on Debian/Ubuntu), so no bashisms.
+
 # System Audit: Detect node_modules in the stage
 STAGED_MODULES=$(git diff --cached --name-only | grep "node_modules/" || true)
 
 if [ -n "$STAGED_MODULES" ]; then
   echo "❌ [SYSTEM AUDIT FAILURE]: node_modules detected in commit!"
   echo "Manual Rewind Required: Run 'git rm -r --cached node_modules' to purge."
-  exit 1 
+  exit 1
 fi
 
 # Check for empty files in staged changes
 echo "📂 Checking for empty files in staged changes..."
 
 ALLOW_EMPTY_REGEX='(^|/)\.gitkeep$|(^|/)\.keep$'
-CANDIDATES=$(git diff --cached --name-only --diff-filter=AM)
 EMPTY_FILES=""
+
+# -z + read -r keeps odd filenames intact; here-doc-free loop via a temp file.
+TMP_LIST=$(mktemp)
+trap 'rm -f "$TMP_LIST"' EXIT
+git diff --cached --name-only --diff-filter=AM > "$TMP_LIST"
 
 while IFS= read -r file; do
   [ -z "$file" ] && continue
@@ -21,9 +28,10 @@ while IFS= read -r file; do
 
   # Integrity Check: verify file exists and size is 0
   if [ -f "$file" ] && [ ! -s "$file" ]; then
-    EMPTY_FILES+="$file"$'\n'
+    EMPTY_FILES="${EMPTY_FILES}${file}
+"
   fi
-done <<< "$CANDIDATES"
+done < "$TMP_LIST"
 
 if [ -n "$EMPTY_FILES" ]; then
   echo "🛑 [SYSTEM AUDIT FAILURE]: Empty files detected!"
