@@ -206,7 +206,7 @@
   border-right: none;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .coopShareBtn,
   .undoRedoPill {
     min-height: 44px;

@@ -109,7 +109,7 @@
   will-change: transform, filter;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .dragPreview {
     transform: translate(-50%, -50%) scale(1.16);
   }

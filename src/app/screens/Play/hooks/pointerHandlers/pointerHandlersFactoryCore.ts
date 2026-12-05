@@ -35,7 +35,7 @@ export function createPointerHandlers(deps: PointerHandlerFactoryDeps) {
   let lastTouchMoveAtMs = 0;
   const touchMoveThrottleMs = (() => {
     if (typeof window === "undefined") return 8;
-    const isCoarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
+    const isCoarse = window.matchMedia?.("(any-pointer: coarse)")?.matches ?? false;
     const dpr = window.devicePixelRatio || 1;
     if (isCoarse && dpr >= 2.5) return 12;
     if (isCoarse) return 10;
@@ -132,7 +132,7 @@ export function createPointerHandlers(deps: PointerHandlerFactoryDeps) {
     // moved near board edges and make rotate/drag feel randomly broken.
     const pieceId = pickPieceId(ctx2d, st.pieces, pickX, pickY, {
       // Mobile taps benefit from a larger hit target around irregular piece edges.
-      hitSlopPx: e.pointerType === "touch" ? 12 : 2,
+      hitSlopPx: e.pointerType === "touch" || e.pointerType === "pen" ? 12 : 2,
     });
     if (!pieceId) {
       selectedIdRef.current = null;

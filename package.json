@@ -14,7 +14,7 @@
     "lint": "eslint . --ext .ts,.tsx --max-warnings=0",
     "lint:fix": "eslint . --ext .ts,.tsx --fix",
     "lint:md": "markdownlint-cli2",
-    "lint:md:fix": "markdownlint-cli2-fix",
+    "lint:md:fix": "markdownlint-cli2 --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc --noEmit",
@@ -39,7 +39,7 @@
     "test:e2e:edge": "playwright test --project=edge",
     "test:e2e:edge:channel": "PW_USE_EDGE=1 playwright test --project=edge",
     "test:e2e:smoke": "bash ./scripts/test-e2e-smoke.sh",
-    "test:e2e:layouts": "playwright test --project=safari-iphone-responsive --project=safari-ipad-responsive --project=chrome-android-tablet-responsive",
+    "test:e2e:layouts": "playwright test --project=safari-iphone-responsive --project=safari-ipad-responsive --project=chrome-android-tablet-responsive --project=safari-ipad-landscape-responsive --project=chrome-android-tablet-landscape-responsive --project=chrome-windows-touch-responsive",
     "test:e2e:install": "npx playwright install chromium firefox webkit msedge",
     "test:e2e:ui": "playwright test --ui",
     "check:bundle": "bash ./scripts/check-bundle-size.sh",
@@ -57,6 +57,7 @@
     "supabase:push:local:seed": "npx supabase@latest db push --local --include-seed --yes"
   },
   "dependencies": {
+    "22": "^0.0.0",
     "@supabase/supabase-js": "^2.94.0",
     "husky": "^9.1.7",
     "jiti": "^2.6.1",

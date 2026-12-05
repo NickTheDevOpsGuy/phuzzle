@@ -41,7 +41,7 @@ canvas,
   -webkit-touch-callout: none;
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   html,
   body,
   #root {

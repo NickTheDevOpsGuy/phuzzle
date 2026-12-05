@@ -24,7 +24,7 @@ export function PieceTrayHeader({
   hasImage,
   onShuffle,
 }: PieceTrayHeaderProps) {
-  const showQuickFilters = useMediaQuery("(pointer: coarse)");
+  const showQuickFilters = useMediaQuery("(any-pointer: coarse)");
   const quickFilters: TrayFilter[] = [
     "arranged",
     "corners",

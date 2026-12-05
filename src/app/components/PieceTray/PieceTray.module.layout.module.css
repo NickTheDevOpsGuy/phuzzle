@@ -188,7 +188,7 @@
 }
 
 /* Mobile: comfortable tap targets for pieces (min 48px for easy tap) */
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
   .segment button,
   .scrollBtn {
     min-height: 44px;

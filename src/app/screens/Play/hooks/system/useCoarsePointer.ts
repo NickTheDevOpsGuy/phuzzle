@@ -1,5 +1,5 @@
 /**
- * useCoarsePointer – true when primary pointer is coarse (touch-first). Safari polyfill.
+ * useCoarsePointer – true when any attached pointer is coarse (touch tablets, hybrids). Safari polyfill.
  */
 import { useEffect, useState } from "react";
 
@@ -12,7 +12,7 @@ export function useCoarsePointer(): boolean {
   const [isCoarse, setIsCoarse] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(pointer: coarse)");
+    const mq = window.matchMedia?.("(any-pointer: coarse)");
     if (!mq) return;
 
     const update = () => setIsCoarse(!!mq.matches);

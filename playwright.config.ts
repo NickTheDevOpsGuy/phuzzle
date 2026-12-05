@@ -76,6 +76,33 @@ export default defineConfig({
         isMobile: true,
       },
     },
+    {
+      name: "safari-ipad-landscape-responsive",
+      testMatch: "**/*.responsive.e2e.spec.ts",
+      use: { ...devices["iPad Pro 11 landscape"], browserName: "webkit" },
+    },
+    {
+      name: "chrome-android-tablet-landscape-responsive",
+      testMatch: "**/*.responsive.e2e.spec.ts",
+      use: {
+        browserName: "chromium",
+        ...chromeChannelUse,
+        viewport: { width: 1280, height: 620 },
+        hasTouch: true,
+        isMobile: true,
+      },
+    },
+    {
+      // Windows touch tablet / 2-in-1 (Surface-class): touch screen plus mouse, desktop UA.
+      name: "chrome-windows-touch-responsive",
+      testMatch: "**/*.responsive.e2e.spec.ts",
+      use: {
+        browserName: "chromium",
+        ...chromeChannelUse,
+        viewport: { width: 1368, height: 912 },
+        hasTouch: true,
+      },
+    },
   ],
   webServer: {
     command: useDevServer

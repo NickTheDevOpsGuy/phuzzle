@@ -54,9 +54,9 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
   ref,
 ) {
   const isMobile = useMediaQuery(
-    "(max-width: 600px), ((max-height: 500px) and (pointer: coarse))",
+    "(max-width: 600px), ((max-height: 500px) and (any-pointer: coarse))",
   );
-  const isCoarsePointer = useMediaQuery("(pointer: coarse)");
+  const isCoarsePointer = useMediaQuery("(any-pointer: coarse)");
   const [previewPieceId, setPreviewPieceId] = React.useState<string | null>(null);
   const longPressTimerRef = React.useRef<number | null>(null);
   const longPressStartRef = React.useRef<{ x: number; y: number } | null>(null);
