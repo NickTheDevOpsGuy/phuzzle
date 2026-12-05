@@ -97,6 +97,7 @@ export function App() {
     let minViewportHeight = Number.POSITIVE_INFINITY;
     let rafId = 0;
     let resetOnNextApply = false;
+    let lastViewportWidth = -1;
 
     const applyViewportHeightVars = (forceReset = false) => {
       const vvHeight = window.visualViewport?.height ?? window.innerHeight;
@@ -106,7 +107,13 @@ export function App() {
         Math.round(Math.min(window.innerHeight, vvHeight)),
       );
 
-      if (forceReset || !Number.isFinite(minViewportHeight)) {
+      // Split-screen / Stage Manager / window resizes change width or grow height by far more
+      // than a browser toolbar does; reset the running minimum so it can grow again.
+      const widthChanged = lastViewportWidth !== window.innerWidth;
+      const grewALot = stableCandidate - minViewportHeight > 120;
+      lastViewportWidth = window.innerWidth;
+
+      if (forceReset || widthChanged || grewALot || !Number.isFinite(minViewportHeight)) {
         minViewportHeight = stableCandidate;
       } else {
         minViewportHeight = Math.min(minViewportHeight, stableCandidate);
@@ -177,7 +184,7 @@ export function App() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isTouchDevice =
-      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+      window.matchMedia("(any-pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     if (!isTouchDevice) return;
 
     const allowContextMenuTarget = (target: EventTarget | null): boolean => {

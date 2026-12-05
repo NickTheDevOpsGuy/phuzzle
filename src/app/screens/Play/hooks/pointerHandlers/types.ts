@@ -25,7 +25,7 @@ export const TAP_DRAG_THRESHOLD_PX = 8;
 export function getTapDragThresholdPx(): number {
   if (typeof window === "undefined") return TAP_DRAG_THRESHOLD_PX;
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const isCoarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
+  const isCoarse = window.matchMedia?.("(any-pointer: coarse)")?.matches ?? false;
   let threshold = TAP_DRAG_THRESHOLD_PX;
   if (isCoarse) threshold += 2;
   if (dpr >= 2.5) threshold += 1;

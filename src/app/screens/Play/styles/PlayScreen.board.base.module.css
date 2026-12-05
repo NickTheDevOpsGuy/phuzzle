@@ -50,7 +50,7 @@
   }
 }
 
-@media (min-width: 601px) and (max-width: 1024px) and (pointer: coarse) {
+@media (min-width: 601px) and (max-width: 1024px) and (any-pointer: coarse) {
   .playBody {
     --play-board-tray-width: min(100%, 820px);
     --play-board-tray-gap: 14px;
@@ -76,7 +76,7 @@
   }
 }
 
-@media (min-width: 601px) and (max-width: 1366px) and (pointer: coarse) and (orientation: landscape) {
+@media (min-width: 601px) and (max-width: 1366px) and (any-pointer: coarse) and (orientation: landscape) {
   .playBody {
     --play-board-tray-width: min(100%, 960px);
     --play-board-tray-gap: 10px;

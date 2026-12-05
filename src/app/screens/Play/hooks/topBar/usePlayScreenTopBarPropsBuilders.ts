@@ -130,7 +130,10 @@ export function buildHeaderMenuProps(args: BuildHeaderMenuPropsArgs): HeaderMenu
     isFullscreen,
     canShowHaptics: isCoarsePointer && typeof navigator?.vibrate === "function",
     canShowFullscreen: typeof document !== "undefined" && !!document.fullscreenEnabled,
-    canShowShortcuts: !isCoarsePointer,
+    canShowShortcuts:
+      !isCoarsePointer ||
+      (typeof window !== "undefined" &&
+        (window.matchMedia?.("(any-pointer: fine)")?.matches ?? false)),
     canShowDebug: showDebug,
     debug,
     onNewPuzzle: () => setShowNewGameModal(true),

@@ -1124,7 +1124,7 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1024px) and (pointer: coarse) {
+@media (min-width: 768px) and (max-width: 1024px) and (any-pointer: coarse) {
   .canvas {
     padding: 18px;
     align-items: stretch;
@@ -1190,7 +1190,7 @@
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1366px) and (pointer: coarse) {
+@media (min-width: 1025px) and (max-width: 1366px) and (any-pointer: coarse) {
   .page {
     width: min(100%, 1080px);
     max-width: 1080px;
@@ -1212,7 +1212,7 @@
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1366px) and (pointer: coarse) and (orientation: landscape) {
+@media (min-width: 1025px) and (max-width: 1366px) and (any-pointer: coarse) and (orientation: landscape) {
   .canvas {
     align-items: flex-start;
     padding: 22px;

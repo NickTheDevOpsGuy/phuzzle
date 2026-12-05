@@ -14,6 +14,9 @@ projects=(
   safari-ipad-responsive
   chrome-android-responsive
   chrome-android-tablet-responsive
+  safari-ipad-landscape-responsive
+  chrome-android-tablet-landscape-responsive
+  chrome-windows-touch-responsive
 )
 
 project_args=()
