@@ -4,7 +4,14 @@ A single post summarizing all recent updates: UX polish, leaderboards, performan
 
 ---
 
-## 🧩 Latest (layout breakpoints, tray stability, replay, pre-push E2E)
+## 🧩 Latest (tray image reliability, mobile/desktop parity)
+
+- **Tray thumbnails** — Fixed intermittently blank tray pieces on Vercel (image ref not triggering a re-render, stale `/assets/*` rewritten to HTML, SW caching non-images). Puzzle image load now retries once. Fixed tray pieces being clipped on landscape touch tablets (responsive smoke failures). See `BUGFIXES.md`.
+- **Mobile/desktop parity** — Single 600px phone breakpoint across CSS and JS (`<= 600`), no ghost hover preview on touch, cancelled long-press no longer swallows the next tap, tray scroll arrows stay on touch laptops with a mouse.
+
+---
+
+## 🧩 Earlier (layout breakpoints, tray stability, replay, pre-push E2E)
 
 - **Breakpoint alignment** — Shared constants in `src/app/constants/layoutBreakpoints.ts` (600px phone, 1024px tablet cap). Replay (`ReplaySolveModal`), completion overlay (`CompletionOverlayCore`), anchored win dialog (`AppModal`), choose-puzzle modal CSS, and play tray CSS use the same bands; tablet play gets a slightly taller tray (`PlayScreen.board.responsive.module.css`).
 - **Tray height near completion** — `PieceTray` always renders the scroll-indicator row (hidden when empty) so tray height doesn’t change when the last pieces leave the tray.

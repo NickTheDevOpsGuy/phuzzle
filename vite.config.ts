@@ -87,6 +87,18 @@ export default defineConfig(({ mode }) => {
                       cacheableResponse: {
                         statuses: [0, 200],
                       },
+                      plugins: [
+                        {
+                          // Never cache an HTML fallback served for a missing image URL.
+                          cacheWillUpdate: async ({ response }) => {
+                            const type = response.headers.get("content-type") || "";
+                            // Opaque (status 0) responses have no readable type; keep them.
+                            return response.status === 0 || type.startsWith("image/")
+                              ? response
+                              : null;
+                          },
+                        },
+                      ],
                     },
                   },
                   {

@@ -225,6 +225,9 @@ test.describe("Responsive smoke", () => {
     page,
     browserName,
   }) => {
+    // A 4x4 tray can fit on wide tablets now that thumbnails scale to the dock height, and
+    // there is nothing to clamp then. Use a bigger grid so the tray always overflows.
+    await page.addInitScript(() => localStorage.setItem("phuzzle:gridSize", "8x8"));
     await page.goto("/play");
 
     const tray = page.getByRole("list");

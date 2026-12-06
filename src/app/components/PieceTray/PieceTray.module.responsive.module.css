@@ -215,7 +215,8 @@
   }
 }
 
-@media (max-height: 500px) and (any-pointer: coarse) {
+/* Compact tray internals for short touch screens (phones and 501-649px-tall landscape tablets). */
+@media (max-height: 649px) and (any-pointer: coarse) {
   .headerBlock {
     gap: 4px;
   }
@@ -278,7 +279,7 @@
   }
 }
 
-@media (min-width: 820px) and (max-width: 1366px) and (min-height: 650px) and (max-height: 860px) and (any-pointer: coarse) and (orientation: landscape) {
+@media (min-width: 820px) and (max-width: 1500px) and (min-height: 650px) and (max-height: 1000px) and (any-pointer: coarse) and (orientation: landscape) {
   .header {
     padding: 3px 8px;
     gap: 4px;
@@ -321,5 +322,30 @@
   .trayCompact .blankSlot {
     min-width: 48px;
     min-height: 48px;
+  }
+}
+
+/*
+ * Touch landscape tablets: the dock has a fixed height set by the play layout, so scale the
+ * thumbnails to the strip they live in instead of letting them overflow and get clipped.
+ * (container-type: size is only safe where the dock height is definite, hence this band only.)
+ */
+@media (min-width: 601px) and (min-height: 501px) and (max-height: 1000px) and (any-pointer: coarse) and (orientation: landscape) {
+  .scrollerWrap {
+    container-type: size;
+  }
+
+  .scrollerWrap .pieceButton,
+  .scrollerWrap .blankSlot,
+  .trayCompact .pieceButton,
+  .trayCompact .blankSlot {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .scrollerWrap .thumbWrap,
+  .trayCompact .thumbWrap {
+    width: min(var(--thumb-size, 68px), max(28px, calc(100cqh - 10px)));
+    height: min(var(--thumb-size, 68px), max(28px, calc(100cqh - 10px)));
   }
 }

@@ -34,13 +34,21 @@ export function usePieceTrayThumbs(
   const key = useMemo(() => trayVisualKey(displayed), [displayed]);
 
   useEffect(() => {
-    if (!image || displayed.length === 0) {
-      revokeObjectUrls(urlsRef.current.values());
+    // Revoke only after the cleared state has rendered, so no <img> points at a dead blob URL.
+    const releaseStale = () => {
+      const stale = [...urlsRef.current.values()];
       urlsRef.current = new Map();
       setThumbsById(new Map());
+      if (stale.length > 0) {
+        window.setTimeout(() => revokeObjectUrls(stale), 250);
+      }
+    };
+    if (!image || displayed.length === 0) {
+      releaseStale();
       return;
     }
     if (!image.complete || image.naturalWidth === 0) {
+      // Not decoded yet: wait for load. On error the tray keeps its placeholders (no retry loop).
       const onLoad = () => setImageLoadCount((c) => c + 1);
       image.addEventListener("load", onLoad);
       return () => image.removeEventListener("load", onLoad);
@@ -74,9 +82,7 @@ export function usePieceTrayThumbs(
       }
     };
 
-    revokeObjectUrls(urlsRef.current.values());
-    urlsRef.current = new Map();
-    setThumbsById(new Map());
+    releaseStale();
     let cancelled = false;
     let index = 0;
     const batchSize = displayed.length >= 64 ? BATCH_SIZE : 12;
@@ -96,12 +102,11 @@ export function usePieceTrayThumbs(
         revokeObjectUrls(nextEntries.map(([, url]) => url));
         return;
       }
-      setThumbsById((prev) => {
-        const merged = new Map(prev);
-        for (const [id, url] of nextEntries) merged.set(id, url);
-        urlsRef.current = merged;
-        return merged;
-      });
+      // Update the ref eagerly (not inside a state updater) so cleanup always sees every URL.
+      const merged = new Map(urlsRef.current);
+      for (const [id, url] of nextEntries) merged.set(id, url);
+      urlsRef.current = merged;
+      setThumbsById(merged);
       index += batchSize;
       if (index < displayedRef.current.length) {
         requestAnimationFrame(() => {
@@ -114,7 +119,8 @@ export function usePieceTrayThumbs(
     return () => {
       cancelled = true;
     };
-  }, [key, image, grid, thumbSize, compact, imageLoadCount]);
+    // grid.rows/cols (not the grid object) so a fresh-but-equal object doesn't regenerate every thumb.
+  }, [key, image, grid.rows, grid.cols, thumbSize, compact, imageLoadCount]);
 
   useEffect(() => {
     return () => {

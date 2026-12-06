@@ -5,6 +5,7 @@ import React, { forwardRef } from "react";
 import type { Piece } from "@/puzzle/core/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { layoutPhoneMediaQuery } from "@/constants/layoutBreakpoints";
 import { PieceTrayHeader } from "./PieceTrayHeader";
 import { usePieceTrayDisplay } from "./usePieceTrayDisplay";
 import { usePieceTrayScroll } from "./usePieceTrayScroll";
@@ -54,9 +55,11 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
   ref,
 ) {
   const isMobile = useMediaQuery(
-    "(max-width: 600px), ((max-height: 500px) and (any-pointer: coarse))",
+    `${layoutPhoneMediaQuery}, ((max-height: 500px) and (any-pointer: coarse))`,
   );
   const isCoarsePointer = useMediaQuery("(any-pointer: coarse)");
+  // Arrows hide only when touch is the primary input; touch laptops with a mouse keep them.
+  const isPrimaryTouch = useMediaQuery("(pointer: coarse)");
   const [previewPieceId, setPreviewPieceId] = React.useState<string | null>(null);
   const longPressTimerRef = React.useRef<number | null>(null);
   const longPressStartRef = React.useRef<{ x: number; y: number } | null>(null);
@@ -129,7 +132,7 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
       </div>
 
       <div className={styles.scrollerWrap}>
-        {!isCoarsePointer && (
+        {!isPrimaryTouch && (
           <button
             type="button"
             className={styles.scrollBtn}
@@ -163,6 +166,8 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
                     onPieceClick(slot.piece.id);
                   }}
                   onPointerDown={(e) => {
+                    // A cancelled long-press (e.g. scroll) must not swallow the next tap.
+                    suppressNextClickRef.current = false;
                     if (!isCoarsePointer || e.pointerType === "mouse") return;
                     clearLongPressTimer();
                     longPressStartRef.current = { x: e.clientX, y: e.clientY };
@@ -182,7 +187,13 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
                   onPointerUp={clearTouchPreview}
                   onPointerCancel={clearTouchPreview}
                   onPointerEnter={
-                    onTrayPieceHover ? () => onTrayPieceHover(slot.piece.id) : undefined
+                    onTrayPieceHover
+                      ? (e) => {
+                          // Touch fires pointerenter on press; hover preview is mouse/pen only.
+                          if (e.pointerType === "touch") return;
+                          onTrayPieceHover(slot.piece.id);
+                        }
+                      : undefined
                   }
                   onPointerLeave={
                     onTrayPieceHover
@@ -215,7 +226,7 @@ export const PieceTray = forwardRef<HTMLDivElement, Props>(function PieceTray(
             </div>
           )}
         </div>
-        {!isCoarsePointer && (
+        {!isPrimaryTouch && (
           <button
             type="button"
             className={styles.scrollBtn}
