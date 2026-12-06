@@ -281,6 +281,9 @@ A complete record of every bug found and fixed during the March 2026 audit. Orga
 - **No retry when the puzzle image failed to load** — `loadImageWithRetry` (`src/app/utils`) retries once: it refreshes the HTTP cache entry (`fetch(..., { cache: "reload" })`) and reloads the **same URL**, so saved-game matching is unaffected. The load is also cancelled when the init effect re-runs, so a stale image can no longer land after a puzzle change.
 - **Image-ref re-render has a regression test** — the ref + load tick moved into `usePuzzleImageRef`, covered by `usePuzzleImageRef.test.tsx`.
 
+- **Tray pieces clipped on landscape touch tablets (CI smoke failures)** — Thumbnails were sized by piece count only, so on short docks (501-649px-tall Android tablets, iPad landscape, Windows touch) the pieces were taller than the tray strip and got clipped (`play keeps board square and tray reachable`). Thumbnails now scale to the strip height via a container query on touch landscape tablets, the compact tray header applies to every coarse-pointer height up to 649px and to 650-1000px tall tablets up to 1500px wide, and the short-tablet docks were made tall enough (104-122px) for header plus pieces; the board stage shrinks by the same amount.
+- **Tray scroll test assumed a 4x4 tray overflows** — with thumbnails scaled to fit, 16 pieces fit on wide tablets. The scroll-clamp test now uses an 8x8 grid so there is always overflow to clamp.
+
 ---
 
-_60 bugs fixed across 40 files. See [README.md](./README.md) for project overview._
+_62 bugs fixed across 40 files. See [README.md](./README.md) for project overview._

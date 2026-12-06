@@ -6,7 +6,7 @@ A single post summarizing all recent updates: UX polish, leaderboards, performan
 
 ## 🧩 Latest (tray image reliability, mobile/desktop parity)
 
-- **Tray thumbnails** — Fixed intermittently blank tray pieces on Vercel (image ref not triggering a re-render, stale `/assets/*` rewritten to HTML, SW caching non-images). Puzzle image load now retries once. See `BUGFIXES.md`.
+- **Tray thumbnails** — Fixed intermittently blank tray pieces on Vercel (image ref not triggering a re-render, stale `/assets/*` rewritten to HTML, SW caching non-images). Puzzle image load now retries once. Fixed tray pieces being clipped on landscape touch tablets (responsive smoke failures). See `BUGFIXES.md`.
 - **Mobile/desktop parity** — Single 600px phone breakpoint across CSS and JS (`<= 600`), no ghost hover preview on touch, cancelled long-press no longer swallows the next tap, tray scroll arrows stay on touch laptops with a mouse.
 
 ---

@@ -731,7 +731,7 @@
       calc(
         100dvw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 28px
       ),
-      calc(var(--app-vh-fill, 100dvh) - var(--play-top-bar-outer-h, 60px) - 148px)
+      calc(var(--app-vh-fill, 100dvh) - var(--play-top-bar-outer-h, 60px) - 172px)
     );
     padding-top: 4px;
   }
@@ -745,9 +745,9 @@
 
   .playBody .trayArea .trayInDock,
   .playBody .trayArea .trayInDock.trayWrapLarge {
-    height: clamp(84px, 10vh, 98px);
-    max-height: min(98px, 12vh);
-    min-height: 80px;
+    height: clamp(108px, 13vh, 122px);
+    max-height: min(122px, 15vh);
+    min-height: 104px;
   }
 }
 
@@ -763,7 +763,7 @@
       calc(
         100dvw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 28px
       ),
-      calc(var(--app-vh-fill, 100dvh) - var(--play-top-bar-outer-h, 60px) - 128px)
+      calc(var(--app-vh-fill, 100dvh) - var(--play-top-bar-outer-h, 60px) - 158px)
     );
     padding-top: 4px;
   }
@@ -782,9 +782,9 @@
 
   .playBody .trayArea .trayInDock,
   .playBody .trayArea .trayInDock.trayWrapLarge {
-    height: clamp(76px, 14vh, 92px);
-    max-height: min(92px, 16vh);
-    min-height: 76px;
+    height: clamp(104px, 18vh, 116px);
+    max-height: min(116px, 20vh);
+    min-height: 104px;
   }
 }
 
