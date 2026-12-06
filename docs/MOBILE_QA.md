@@ -120,3 +120,10 @@ npx playwright test src/app/responsive.responsive.e2e.spec.ts --project=safari-i
 npx playwright test src/app/responsive.responsive.e2e.spec.ts --project=safari-ipad-responsive --workers=1
 npx playwright test src/app/responsive.responsive.e2e.spec.ts --project=chrome-android-tablet-responsive --workers=1
 ```
+
+## Tray and breakpoints
+
+- [ ] Tray thumbnails all render after a cold load, a throttled (Slow 3G) load, and after a fresh deploy (no blank grey slots)
+- [ ] At exactly 600px width, layout and piece sizing both use the phone variant
+- [ ] Scroll the tray mid long-press, then tap a piece: the tap places it
+- [ ] Touching a tray piece does not show a hover ghost on the board

@@ -6,6 +6,7 @@ import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { layoutPhoneMediaQuery } from "@/constants/layoutBreakpoints";
 import { useModalBodyScrollLock } from "@/hooks/useModalBodyScrollLock";
 import { useDialogKeyboard } from "@/hooks/useDialogKeyboard";
 import styles from "./FilterPanel.module.css";
@@ -70,7 +71,7 @@ export function FilterPanel({
   autoApplyOnSelect = false,
   anchorRef: _anchorRef,
 }: FilterPanelProps) {
-  const isMobile = useMediaQuery("(max-width: 600px)");
+  const isMobile = useMediaQuery(layoutPhoneMediaQuery);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const restoreFocusRef = useRef<HTMLElement | null>(null);

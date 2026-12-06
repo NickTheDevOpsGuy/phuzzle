@@ -267,4 +267,20 @@ A complete record of every bug found and fixed during the March 2026 audit. Orga
 
 ---
 
-_51 bugs fixed across 40 files. See [README.md](./README.md) for project overview._
+## Tray images and mobile/desktop parity (December 2026)
+
+- **Tray thumbnails intermittently blank on Vercel** — `usePlayScreenManagerCore` stored the loaded puzzle image only in a ref, so the tray (which reads it during render) got `image = null` unless something else re-rendered after `onload`. Added an image-load state tick so the screen always re-renders with the image.
+- **Stale `/assets/*` served as `index.html`** — `vercel.json` rewrote every path to `/`, so a missing hashed asset after a deploy returned HTML with `immutable` caching. `/assets/` is now excluded from the rewrite (real 404). Covered by `vercelConfig.test.ts`.
+- **Service worker cached non-image responses as images** — the `CacheFirst` image rule now has a `cacheWillUpdate` plugin that only stores `image/*` (or opaque) responses.
+- **Blob URL lifecycle in `usePieceTrayThumbs`** — URLs are revoked shortly after the placeholder state renders (not before), `urlsRef` is updated eagerly instead of inside a state updater, and the effect depends on `grid.rows/cols` rather than the `grid` object.
+- **Phone breakpoint off-by-one** — CSS used `max-width: 600px` while the engine used `< 600`; at exactly 600px layout and snap/piece sizing disagreed. JS now uses `<= 600`, and the tray, filter panel, play layout and completion actions use `layoutPhoneMediaQuery`.
+- **Tap swallowed after cancelled long-press** — `suppressNextClickRef` is reset on every tray pointer-down.
+- **Ghost board preview on touch** — tray `pointerenter` hover preview now ignores touch.
+- **Scroll arrows missing on touch laptops** — arrows hide only when the primary pointer is coarse (`pointer: coarse`), not `any-pointer`.
+
+- **No retry when the puzzle image failed to load** — `loadImageWithRetry` (`src/app/utils`) retries once: it refreshes the HTTP cache entry (`fetch(..., { cache: "reload" })`) and reloads the **same URL**, so saved-game matching is unaffected. The load is also cancelled when the init effect re-runs, so a stale image can no longer land after a puzzle change.
+- **Image-ref re-render has a regression test** — the ref + load tick moved into `usePuzzleImageRef`, covered by `usePuzzleImageRef.test.tsx`.
+
+---
+
+_60 bugs fixed across 40 files. See [README.md](./README.md) for project overview._

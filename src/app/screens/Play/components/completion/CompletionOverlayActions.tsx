@@ -8,6 +8,7 @@ import { Calendar, ChevronDown, Share2, Swords, Film, ImagePlus } from "lucide-r
 import styles from "@/screens/Play/components/completion/styles/CompletionOverlay.module.css";
 import type { UseCompletionOverlayDataResult } from "@/screens/Play/components/completion/useCompletionOverlayData";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { layoutPhoneMediaQuery } from "@/constants/layoutBreakpoints";
 import {
   getLayoutViewportSize,
   getSafeAreaInsetsHorizontal,
@@ -50,7 +51,7 @@ export function CompletionOverlayActions(args: {
   const menuWrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [menuPlacement, setMenuPlacement] = useState<MenuPlacement | null>(null);
-  const isMobileActions = useMediaQuery("(max-width: 600px)");
+  const isMobileActions = useMediaQuery(layoutPhoneMediaQuery);
 
   const measureMenuPlacement = useCallback((triggerEl?: HTMLElement | null): boolean => {
     const btn =

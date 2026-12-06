@@ -15,7 +15,7 @@ export function deriveBoardLayout(
   img: HTMLImageElement,
 ) {
   const viewportW = typeof window !== "undefined" ? window.innerWidth : 1024;
-  const isMobile = viewportW < 600;
+  const isMobile = viewportW <= 600;
   const cutTypeRaw = safeLocalStorage.getItem(CUT_TYPE_KEY);
   const cutType: PieceCutType =
     cutTypeRaw === "irregular" || cutTypeRaw === "hard" ? cutTypeRaw : "classic";

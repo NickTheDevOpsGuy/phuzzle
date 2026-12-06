@@ -4,6 +4,7 @@ import styles from "@/screens/Play/styles/PlayScreen.module.css";
 import { PieceTray } from "@/components/PieceTray/PieceTray";
 import type { Piece, PuzzleState } from "@/puzzle/core/types";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { layoutPhoneMediaQuery } from "@/constants/layoutBreakpoints";
 import {
   Minimap,
   PlayScreenCoopView,
@@ -112,7 +113,7 @@ export function PlayScreenLayout({
   tray,
   overlaysProps,
 }: PlayScreenLayoutProps) {
-  const isMobile = useMediaQuery("(max-width: 600px)");
+  const isMobile = useMediaQuery(layoutPhoneMediaQuery);
   return (
     <PlayScreenCoopView {...coopViewProps}>
       <div

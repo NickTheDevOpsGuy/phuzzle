@@ -114,7 +114,7 @@ export function computeTileSize(
   const tileFromH = availH / grid.rows;
   let tile = Math.floor(Math.min(tileFromW, tileFromH));
 
-  const isMobile = viewportWidth < MOBILE_BREAKPOINT;
+  const isMobile = viewportWidth <= MOBILE_BREAKPOINT;
   const pieceCount = grid.rows * grid.cols;
   const tier = getDifficultyTier(pieceCount);
 
